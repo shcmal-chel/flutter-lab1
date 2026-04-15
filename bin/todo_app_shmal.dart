@@ -1,6 +1,12 @@
 import 'dart:io';
 import 'package:todo_app_shmal/todo_repository.dart';
 import 'package:todo_app_shmal/todo.dart';
+import 'package:ansicolor/ansicolor.dart';
+
+final AnsiPen greenPen = AnsiPen()..green();
+final AnsiPen redPen = AnsiPen()..red();
+final AnsiPen bluePen = AnsiPen()..blue();
+final AnsiPen yellowPen = AnsiPen()..yellow();
 
 void main() {
   TodoRepository repo = TodoRepository();
@@ -21,14 +27,16 @@ void main() {
     }
   }
 
-  void printMenu() {
-    print("Консольное приложение TODO");
+  
+}
+void printMenu() {
+    print(yellowPen("Консольное приложение TODO"));
     print("Команды:");
     print(" add <текст>     - добавить задачу");
-    print(" list     - показать список");
-    print(" done <id>     - отметить выполненной");
+    print(" list            - показать список");
+    print(" done <id>       - отметить выполненной");
     print(" delete <id>     - удалить задачу");
-    print(" exit     - выход");
+    print(" exit            - выход");
   }
 
   void addCommand(TodoRepository repo, String input){
@@ -96,8 +104,7 @@ void main() {
           print("Неизвестная команда");
       }
     } catch (e) {
-      print("ошибка: $e");
+      print(redPen("Ошибка: $e"));
     }
     return false;
   }
-}
